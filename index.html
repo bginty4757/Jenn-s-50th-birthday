@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jenn's 50th Birthday Celebration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #C9963B;
+      --gold-lt:   #E8C07A;
+      --gold-pale: #F5E6C8;
+      --rose:      #B5526A;
+      --rose-lt:   #D4829A;
+      --cream:     #FDF6EE;
+      --warm-dark: #3B2A1A;
+      --warm-mid:  #6B4C32;
+      --warm-gray: #8C7B6B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--cream);
+      color: var(--warm-dark);
+      line-height: 1.7;
+    }
+
+    /* ── HERO ──────────────────────────────────────── */
+    .hero {
+      position: relative;
+      background: linear-gradient(150deg, #2C1810 0%, #5C3320 40%, #8B4A2A 70%, #C0784A 100%);
+      color: #fff;
+      text-align: center;
+      padding: 90px 20px 80px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(201,150,59,.25) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 80% 20%, rgba(181,82,106,.20) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .confetti-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(700px, 95vw);
+      height: min(700px, 95vw);
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 20deg,
+        rgba(201,150,59,.18) 20deg 40deg,
+        transparent 40deg 60deg,
+        rgba(181,82,106,.15) 60deg 80deg,
+        transparent 80deg 140deg,
+        rgba(201,150,59,.18) 140deg 160deg,
+        transparent 160deg 220deg,
+        rgba(181,82,106,.15) 220deg 250deg,
+        transparent 250deg 310deg,
+        rgba(201,150,59,.18) 310deg 330deg,
+        transparent 330deg 360deg
+      );
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: .85rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,.4);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,.85);
+      margin-bottom: 32px;
+    }
+
+    .hero-date {
+      display: inline-block;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(201,150,59,.5);
+      border-radius: 40px;
+      padding: 10px 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--gold-lt);
+    }
+
+    .hero-decor {
+      margin: 28px 0 0;
+      font-size: 1.5rem;
+      letter-spacing: .4em;
+      opacity: .5;
+    }
+
+    /* ── SECTION SHELL ─────────────────────────────── */
+    section { padding: 70px 20px; }
+    .container { max-width: 840px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: .75rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 600;
+      color: var(--warm-dark);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      border-radius: 2px;
+      margin-top: 14px;
+    }
+
+    /* ── ITINERARY ─────────────────────────────────── */
+    .itinerary { background: #fff; }
+
+    .event-cards { display: grid; gap: 28px; }
+
+    @media (min-width: 640px) {
+      .event-cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(59,42,26,.10);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 36px rgba(59,42,26,.16);
+    }
+
+    .card-header {
+      padding: 22px 24px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .card--cruise .card-header { background: linear-gradient(135deg, #1A3A5C, #2E6699); color: #fff; }
+    .card--cruise .card-icon   { background: rgba(255,255,255,.2); }
+    .card--dinner .card-header { background: linear-gradient(135deg, #5C1A1A, #99352E); color: #fff; }
+    .card--dinner .card-icon   { background: rgba(255,255,255,.2); }
+
+    .card-header-text { flex: 1; }
+    .card-part {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      opacity: .75;
+      margin-bottom: 2px;
+    }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; }
+
+    .card-body { padding: 22px 24px; background: var(--cream); }
+
+    .detail-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: .9rem;
+      align-items: flex-start;
+    }
+
+    .detail-icon {
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 1rem;
+    }
+
+    .detail-content {}
+    .detail-label { font-weight: 700; font-size: .75rem; letter-spacing: .05em; color: var(--warm-gray); text-transform: uppercase; }
+    .detail-value { color: var(--warm-dark); }
+    .detail-note  { font-size: .82rem; color: var(--warm-mid); margin-top: 2px; font-style: italic; }
+
+    /* ── DIVIDER ───────────────────────────────────── */
+    .divider {
+      text-align: center;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, transparent, rgba(201,150,59,.3), rgba(181,82,106,.3), transparent);
+      font-size: 1.2rem;
+      letter-spacing: .5em;
+      color: var(--gold);
+    }
+
+    /* ── RSVP ──────────────────────────────────────── */
+    .rsvp { background: linear-gradient(170deg, #FDF0E0 0%, #FAEBD7 50%, #F5E6C8 100%); }
+
+    .rsvp-form {
+      background: #fff;
+      border-radius: 20px;
+      padding: clamp(28px, 5vw, 50px);
+      box-shadow: 0 8px 40px rgba(59,42,26,.12);
+      border: 1px solid rgba(201,150,59,.2);
+    }
+
+    .form-grid { display: grid; gap: 22px; }
+
+    @media (min-width: 580px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    label {
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+
+    label .req { color: var(--rose); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #DDD0C0;
+      border-radius: 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: .95rem;
+      color: var(--warm-dark);
+      background: #FFFCF8;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,150,59,.18);
+    }
+
+    input[type="number"] { max-width: 120px; }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border: 1.5px solid #DDD0C0;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: .88rem;
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--warm-dark);
+      background: #FFFCF8;
+      transition: border-color .2s, background .2s;
+    }
+
+    .radio-group input[type="radio"] {
+      width: auto;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .radio-group label:has(input:checked) {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+      color: var(--warm-dark);
+      font-weight: 700;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 44px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(181,82,106,.35);
+      transition: transform .2s, box-shadow .2s;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(181,82,106,.45);
+    }
+
+    .submit-btn:active { transform: translateY(0); }
+
+    /* Thank-you state */
+    .thankyou {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .thankyou-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+
+    .thankyou h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--warm-dark);
+      margin-bottom: 12px;
+    }
+
+    .thankyou p {
+      font-size: 1rem;
+      color: var(--warm-mid);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--warm-dark);
+      color: rgba(255,255,255,.5);
+      font-size: .82rem;
+      letter-spacing: .05em;
+    }
+
+    footer span { color: var(--gold-lt); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <div class="hero">
+    <div class="confetti-ring"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">You're invited to celebrate</div>
+      <h1><em>Jenn's</em><br>50th Birthday Celebration</h1>
+      <p class="hero-sub">Half a century of wonder — and the party is just getting started.</p>
+      <div class="hero-date">🎉 &nbsp;Saturday, June 6, 2026&nbsp; 🎉</div>
+      <div class="hero-decor">✦ ✦ ✦</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ITINERARY ═══════════════ -->
+  <section class="itinerary">
+    <div class="container">
+      <div class="section-label">The Plan</div>
+      <h2 class="section-title">A Day to Remember</h2>
+
+      <div class="event-cards">
+
+        <!-- BOAT CRUISE -->
+        <div class="card card--cruise">
+          <div class="card-header">
+            <div class="card-icon">⛵</div>
+            <div class="card-header-text">
+              <div class="card-part">Part One</div>
+              <div class="card-title">Lake Michigan Boat Cruise</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="detail-row">
+              <div class="detail-icon">🕑</div>
+              <div class="detail-content">
+                <div class="detail-label">Time</div>
+                <div class="detail-value">2:30 PM – 5:30 PM</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-icon">📍</div>
+              <div class="detail-content">
+                <div class="detail-label">Location</div>
+                <div class="detail-value">31st Street Harbor</div>
+                <div class="detail-note">3155 South Lake Shore Drive, Chicago</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-icon">🧭</div>
+              <div class="detail-content">
+                <div class="detail-label">Directions</div>
+                <div class="detail-value">Walk east to the lakefront and follow the water south to <strong>Gate JKL</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DINNER -->
+        <div class="card card--dinner">
+          <div class="card-header">
+            <div class="card-icon">🍕</div>
+            <div class="card-header-text">
+              <div class="card-part">Part Two</div>
+              <div class="card-title">Dinner at Pizzeria Due</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="detail-row">
+              <div class="detail-icon">🕕</div>
+              <div class="detail-content">
+                <div class="detail-label">Reservation</div>
+                <div class="detail-value">6:15 PM</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-icon">📍</div>
+              <div class="detail-content">
+                <div class="detail-label">Location</div>
+                <div class="detail-value">Pizzeria Due</div>
+                <div class="detail-note">619 North Wabash Avenue, Chicago, IL 60611</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-icon">🍽️</div>
+              <div class="detail-content">
+                <div class="detail-label">Dress</div>
+                <div class="detail-value">Smart casual — celebrate in style!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <!-- ═══════════════ RSVP ═══════════════ -->
+  <section class="rsvp" id="rsvp">
+    <div class="container">
+      <div class="section-label">Reserve Your Spot</div>
+      <h2 class="section-title">RSVP</h2>
+
+      <div class="rsvp-form">
+
+        <!-- THANK YOU (hidden until submit) -->
+        <div class="thankyou" id="thankyou">
+          <div class="thankyou-emoji">🎊</div>
+          <h2>We can't wait to see you!</h2>
+          <p>Your RSVP has been received. Get ready for a wonderful day celebrating Jenn's milestone birthday!</p>
+        </div>
+
+        <!-- THE FORM -->
+        <form
+          id="rsvp-form"
+          action="https://formspree.io/f/xnjrrowy"
+          method="POST"
+        >
+          <div class="form-grid">
+
+            <!-- Row 1: Name + Email -->
+            <div class="form-grid form-grid-2" style="display:grid;gap:22px;">
+              <div class="form-group">
+                <label for="name">Your Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Full name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <!-- Number in party -->
+            <div class="form-group">
+              <label for="party_size">Number in Your Party <span class="req">*</span></label>
+              <input type="number" id="party_size" name="party_size" min="1" max="20" placeholder="1" required />
+            </div>
+
+            <!-- Boat cruise -->
+            <div class="form-group">
+              <label>Will you attend the Boat Cruise? <span class="req">*</span></label>
+              <div class="radio-group">
+                <label><input type="radio" name="boat_cruise" value="Yes" required /> Yes! 🚢</label>
+                <label><input type="radio" name="boat_cruise" value="No" /> Can't make it</label>
+                <label><input type="radio" name="boat_cruise" value="Maybe" /> Maybe</label>
+              </div>
+            </div>
+
+            <!-- Pizza dinner -->
+            <div class="form-group">
+              <label>Will you attend the Pizza Dinner? <span class="req">*</span></label>
+              <div class="radio-group">
+                <label><input type="radio" name="pizza_dinner" value="Yes" required /> Yes! 🍕</label>
+                <label><input type="radio" name="pizza_dinner" value="No" /> Can't make it</label>
+                <label><input type="radio" name="pizza_dinner" value="Maybe" /> Maybe</label>
+              </div>
+            </div>
+
+            <!-- Pizza prefs -->
+            <div class="form-group">
+              <label for="pizza_prefs">Pizza Topping Preferences</label>
+              <textarea
+                id="pizza_prefs"
+                name="pizza_prefs"
+                placeholder="Let us know your favorite toppings or any dietary restrictions…"
+              ></textarea>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+              <label for="notes">Any Additional Notes?</label>
+              <textarea
+                id="notes"
+                name="notes"
+                placeholder="Share anything else you'd like us to know…"
+              ></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div>
+              <button type="submit" class="submit-btn">
+                Send RSVP &nbsp;🎉
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <p>Celebrating <span>Jenn's 50th</span> with love &amp; joy &nbsp;·&nbsp; June 6, 2026 &nbsp;·&nbsp; Chicago, Illinois</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('rsvp-form');
+    const thankyou = document.getElementById('thankyou');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const data = new FormData(form);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          thankyou.style.display = 'block';
+        } else {
+          alert('Something went wrong. Please try again or email us directly.');
+        }
+      } catch (err) {
+        alert('Network error. Please check your connection and try again.');
+      }
+    });
+  </script>
+
+</body>
+</html>
